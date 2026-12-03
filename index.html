@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090817">
+<title>A Universe for Sarauniya</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090817;color:#fff;
+ font-family:Georgia,serif;overflow-x:hidden;
+}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+main{position:relative;z-index:1;text-align:center;padding:38px 17px 70px}
+.eyebrow{letter-spacing:5px;font:10px Arial;color:#d6b5ee}
+h1{font-weight:normal;font-size:clamp(30px,8vw,48px);color:#f8d8f0;line-height:1.25}
+.subtitle{color:#c8b6dc;font-size:14px;line-height:1.8}
+.stage{height:360px;max-width:440px;margin:10px auto;position:relative}
+.crown{
+ position:absolute;left:50%;top:95px;transform:translateX(-50%);
+ font-size:95px;filter:drop-shadow(0 0 24px #e8b7ff);
+ animation:float 4s ease-in-out infinite;
+}
+.crown:after{
+ content:"✧";position:absolute;top:-35px;left:42%;
+ color:#fff4c9;font-size:35px;
+ animation:twinkle 2s infinite;
+}
+.orbit{
+ position:absolute;width:275px;height:275px;border:1px solid #d9a9e355;
+ border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%);
+ box-shadow:0 0 40px #a35dce22;
+}
+.orbit:before,.orbit:after{
+ content:"";position:absolute;border:1px solid #f6c7e933;
+ border-radius:50%;inset:25px;transform:rotate(40deg) scaleX(.5);
+}
+.orbit:after{transform:rotate(-40deg) scaleX(.5)}
+.scene-title{position:absolute;bottom:10px;width:100%;color:#e9c6ed;font-size:14px;letter-spacing:2px}
+button{
+ border:1px solid #e6b7e9;background:#6f3c85;color:white;
+ border-radius:30px;padding:15px 25px;font:15px Georgia;
+ cursor:pointer;margin:13px 5px;
+ box-shadow:0 0 25px #c27cde44;
+}
+button:active{transform:scale(.97)}
+.garden{
+ display:none;max-width:470px;margin:20px auto;
+ padding:22px 13px;border-radius:25px;
+ background:#ffffff09;border:1px solid #e6b6e633;
+}
+.garden.show{display:block;animation:fade .9s}
+.garden-art{font-size:35px;line-height:1.8;letter-spacing:5px}
+.lake{
+ font-size:55px;margin:8px;
+ filter:drop-shadow(0 0 16px #a9d9ff);
+ animation:float 4s infinite;
+}
+.heart{
+ font-size:64px;color:#ff9bc9;
+ animation:heartbeat 1.3s infinite;
+ filter:drop-shadow(0 0 20px #ff75b5);
+ margin:12px;
+}
+.letter{
+ display:none;max-width:480px;margin:25px auto 0;
+ padding:27px 21px;border-radius:24px;
+ border:1px solid #d9a6d65c;
+ background:linear-gradient(145deg,#25182fdd,#120f22ee);
+ box-shadow:0 0 45px #c06cb52b;
+ text-align:left;
+}
+.letter.show{display:block;animation:fade 1.3s}
+.letter h2{text-align:center;color:#ffd7ed;font-weight:normal;font-size:28px}
+.letter p{font-size:16px;line-height:2;color:#f0e1f0}
+.letter .end{text-align:center;color:#f8bce0;font-size:19px;line-height:1.8}
+.divider{text-align:center;color:#e9b8e8;letter-spacing:8px;margin:22px}
+footer{color:#9d8ba9;font:11px Arial;letter-spacing:2px;margin-top:40px}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes twinkle{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1.3)}}
+@keyframes heartbeat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
+@keyframes fade{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+<main>
+ <div class="eyebrow">A LITTLE WORLD MADE WITH LOVE</div>
+ <h1>The Universe<br>Has a Name</h1>
+ <p class="subtitle">
+ Some things are too beautiful to explain.<br>
+ Sometimes, they deserve their own universe.
+ </p>
+
+ <div class="stage">
+  <div class="orbit"></div>
+  <div class="crown">👑</div>
+  <div class="scene-title">FOR MY BEAUTIFUL QUEEN</div>
+ </div>
+
+ <p class="subtitle">And in this universe, one star shines differently.</p>
+ <button onclick="enterGarden()">Discover your universe ✨</button>
+
+ <section class="garden" id="garden">
+  <div class="eyebrow">WELCOME TO YOUR LITTLE KINGDOM</div>
+  <h2 style="font-weight:normal;color:#f9d9ef">A Garden of Beautiful Things</h2>
+  <div class="garden-art">🦋　🌹　🦋</div>
+  <div class="lake">🦢💗🦢</div>
+  <div class="garden-art">🌷　🌸　🌷</div>
+  <p class="subtitle">
+   A peaceful garden. Two swans. A thousand flowers.
+   And a heart that has so much love to give.
+  </p>
+  <div class="heart">♥</div>
+  <p style="color:#f6c8e8;letter-spacing:2px">ONE HEART. ONE BEAUTIFUL STORY.</p>
+  <div class="divider">✧ ✧ ✧</div>
+  <button onclick="openLetter()">There is something I want you to read 💌</button>
+ </section>
+
+ <section class="letter" id="letter">
+  <h2>My Sarauniya ta 💜</h2>
+  <div class="divider">♡ ✧ ♡</div>
+
+  <p>
+   If I could give you the universe, I would still want to give you
+   something more: a life filled with peace, genuine happiness,
+   beautiful memories, and the assurance that you are loved.
+  </p>
+
+  <p>
+   I don't know how to explain everything you mean to me.
+   Sometimes I look at how far we have come and simply say
+   Alhamdulillah. You are a beautiful part of my life, and
+   I never want to take that for granted.
+  </p>
+
+  <p>
+   I want to be there in the little moments, not just the big ones.
+   I want to laugh with you, support you, listen to you,
+   help you when life gets difficult, and celebrate every little victory.
+  </p>
+
+  <p>
+   I want us to build a home where kindness lives,
+   where we remind each other of Allah,
+   where apologies are not difficult,
+   where forgiveness is given sincerely,
+   and where love is shown through actions every day.
+  </p>
+
+  <p>
+   I cannot promise that every day will be perfect.
+   But I pray that Allah gives us the wisdom to handle
+   difficult days together and the gratitude to appreciate
+   the beautiful ones.
+  </p>
+
+  <p>
+   May our story always be guided by faith.
+   May Allah bless our intentions, protect us from what harms us,
+   and make our Nikkah a beautiful beginning to a lifetime
+   of mercy, companionship, and barakah.
+  </p>
+
+  <div class="divider">✧ ♡ ✧</div>
+  <div class="end">
+   You are my Queen.<br>
+   You are my Hayati.<br>
+   You are my beautiful Sarauniya. 💜
+   <br><br>
+   I love you. ❤️
+   <br><br>
+   <small style="font-size:14px">With love, Muhammad</small>
+   <br><br>
+   🤲 Ameen.
+  </div>
+ </section>
+ <footer>MADE WITH LOVE · FOR SARAUNIYA</footer>
+</main>
+
+<script>
+const canvas=document.getElementById("stars");
+const ctx=canvas.getContext("2d");
+let w,h,stars=[];
+function resize(){
+ w=canvas.width=innerWidth;
+ h=canvas.height=innerHeight;
+ stars=Array.from({length:230},()=>({
+  x:Math.random()*w,y:Math.random()*h,
+  r:Math.random()*1.5+.3,
+  phase:Math.random()*7,
+  speed:.008+Math.random()*.025
+ }));
+}
+function draw(){
+ ctx.clearRect(0,0,w,h);
+ for(const s of stars){
+  s.phase+=s.speed;
+  let a=.2+.8*(.5+.5*Math.sin(s.phase));
+  ctx.beginPath();
+  ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+  ctx.fillStyle=`rgba(255,224,248,${a})`;
+  ctx.shadowBlur=9;
+  ctx.shadowColor="#d9a0ff";
+  ctx.fill();
+ }
+ requestAnimationFrame(draw);
+}
+resize();
+addEventListener("resize",resize);
+draw();
+
+function enterGarden(){
+ const g=document.getElementById("garden");
+ g.classList.add("show");
+ setTimeout(()=>g.scrollIntoView({behavior:"smooth",block:"center"}),100);
+}
+function openLetter(){
+ const l=document.getElementById("letter");
+ l.classList.add("show");
+ setTimeout(()=>l.scrollIntoView({behavior:"smooth",block:"start"}),100);
+}
+</script>
+</body>
+</html>
